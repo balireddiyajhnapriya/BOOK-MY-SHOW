@@ -1,0 +1,84 @@
+package com.alpha.entity;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+@Entity
+public class Customer {
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+  private long id;
+private String name;
+private String mail;
+private  long phone;
+private int age;
+private String gender;
+@OneToMany
+private List<Ticket> tickets = new ArrayList<>();
+public Customer(String name, String mail, long phone, int age, String gender, List<Ticket> tickets) {
+	super();
+	this.name = name;
+	this.mail = mail;
+	this.phone = phone;
+	this.age = age;
+	this.gender = gender;
+	this.tickets = tickets;
+}
+public Customer() {
+	super();
+}
+public long getId() {
+	return id;
+}
+public void setId(long id) {
+	this.id = id;
+}
+public String getName() {
+	return name;
+}
+public void setName(String name) {
+	this.name = name;
+}
+public String getMail() {
+	return mail;
+}
+public void setMail(String mail) {
+	this.mail = mail;
+}
+public long getPhone() {
+	return phone;
+}
+public void setPhone(long phone) {
+	this.phone = phone;
+}
+public int getAge() {
+	return age;
+}
+public void setAge(int age) {
+	this.age = age;
+}
+public String getGender() {
+	return gender;
+}
+public void setGender(String gender) {
+	this.gender = gender;
+}
+public List<Ticket> getTickets() {
+	return tickets;
+}
+public void setTickets(List<Ticket> tickets) {
+	this.tickets = tickets;
+}
+@Override
+public String toString() {
+	return "Customer [id=" + id + ", name=" + name + ", mail=" + mail + ", phone=" + phone + ", age=" + age
+			+ ", gender=" + gender + ", tickets=" + tickets + "]";
+}
+ 
+
+}
